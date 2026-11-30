@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>GOLAHA JOURNAL — Trading Journal &amp; Analytics</title>
+    <meta
+      name="description"
+      content="GOLAHA JOURNAL is a private trading journal: daily trade records, a Monday-to-Sunday calendar, a separate backtesting journal, and analytics computed from your own data."
+    />
+    <meta name="theme-color" content="#0B0E11" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="GOLAHA" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:title" content="GOLAHA JOURNAL" />
+    <meta property="og:description" content="The trading journal that tells you the truth about your trading." />
+    <meta property="og:type" content="website" />
+
+    <style>
+      /* First paint: the branded splash, before any JS or CSS bundle arrives. */
+      html,
+      body {
+        margin: 0;
+        background: #0b0e11;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #0b0e11;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        z-index: 9999;
+      }
+      #boot .mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #12181f, #0a0d11);
+        border: 1px solid #1e252d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #22d89a;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      #boot .name {
+        color: #e8edf2;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+      }
+      #boot .bar {
+        width: 150px;
+        height: 2px;
+        border-radius: 2px;
+        background: #1a2129;
+        overflow: hidden;
+      }
+      #boot .bar span {
+        display: block;
+        width: 40%;
+        height: 100%;
+        background: #16c784;
+        animation: bootslide 1.2s ease-in-out infinite;
+      }
+      @keyframes bootslide {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(350%); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot" aria-hidden="true">
+      <div class="mark">G</div>
+      <div class="name">GOLAHA JOURNAL</div>
+      <div class="bar"><span></span></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
